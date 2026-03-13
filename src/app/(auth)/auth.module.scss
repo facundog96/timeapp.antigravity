@@ -1,0 +1,132 @@
+@use '../../styles/variables' as *;
+
+.container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-primary);
+  padding: $spacing-xl;
+}
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: $border-radius-xl;
+  padding: $spacing-2xl;
+  width: 100%;
+  max-width: 420px;
+  animation: scaleIn 0.4s ease;
+  box-shadow: var(--shadow-glow);
+}
+
+.logo {
+  width: 56px;
+  height: 56px;
+  background: var(--accent-gradient);
+  border-radius: $border-radius-md;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: $font-size-2xl;
+  color: var(--text-on-accent);
+  margin: 0 auto $spacing-lg;
+}
+
+.title {
+  font-size: $font-size-2xl;
+  text-align: center;
+  margin-bottom: $spacing-xs;
+}
+
+.subtitle {
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: $font-size-sm;
+  margin-bottom: $spacing-xl;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xs;
+
+  label {
+    font-size: $font-size-sm;
+    color: var(--text-secondary);
+    font-weight: 500;
+  }
+
+  input {
+    padding: 12px $spacing-md;
+  }
+}
+
+.error {
+  background: color-mix(in srgb, var(--accent-danger) 10%, transparent);
+  color: var(--accent-danger);
+  padding: $spacing-sm $spacing-md;
+  border-radius: $border-radius-sm;
+  font-size: $font-size-sm;
+  text-align: center;
+  animation: fadeIn 0.3s ease;
+}
+
+.submit {
+  width: 100%;
+  padding: 12px;
+  background: var(--accent-primary);
+  color: var(--text-on-accent);
+  border: none;
+  border-radius: $border-radius-md;
+  font-size: $font-size-base;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all $transition-normal;
+  margin-top: $spacing-sm;
+
+  &:hover {
+    background: var(--accent-primary-hover);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-glow);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+.footer {
+  text-align: center;
+  margin-top: $spacing-lg;
+  font-size: $font-size-sm;
+  color: var(--text-secondary);
+
+  a {
+    color: var(--accent-primary);
+    font-weight: 500;
+    margin-left: $spacing-xs;
+
+    &:hover {
+      color: var(--accent-primary-hover);
+      text-decoration: underline;
+    }
+  }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.93); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

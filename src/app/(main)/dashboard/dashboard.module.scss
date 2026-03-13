@@ -1,0 +1,329 @@
+@use '../../../styles/variables' as *;
+
+.dashboard {
+  animation: fadeIn 0.5s ease;
+
+  &__header {
+    margin-bottom: $spacing-xl;
+
+    .welcome {
+      font-size: $font-size-sm;
+      color: var(--text-secondary);
+      margin-bottom: $spacing-xs;
+    }
+
+    h1 {
+      font-size: $font-size-3xl;
+      font-weight: 700;
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    gap: $spacing-lg;
+
+    @media (max-width: $breakpoint-lg) {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    @media (max-width: $breakpoint-md) {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+
+// Activity Card (Doughnut Chart)
+.activity {
+  &__title {
+    font-size: $font-size-lg;
+    font-weight: 600;
+    margin-bottom: $spacing-xs;
+  }
+
+  &__total {
+    font-size: $font-size-sm;
+    color: var(--text-secondary);
+    margin-bottom: $spacing-lg;
+  }
+
+  &__chart {
+    position: relative;
+    max-width: 220px;
+    margin: 0 auto $spacing-lg;
+  }
+
+  &__center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+
+    .hours {
+      font-size: $font-size-2xl;
+      font-weight: 700;
+    }
+
+    .label {
+      font-size: $font-size-xs;
+      color: var(--text-secondary);
+    }
+  }
+
+  &__legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $spacing-sm;
+    margin-top: $spacing-md;
+
+    &-item {
+      display: flex;
+      align-items: center;
+      gap: $spacing-xs;
+      font-size: $font-size-xs;
+      color: var(--text-secondary);
+    }
+
+    &-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: $border-radius-full;
+      flex-shrink: 0;
+    }
+  }
+}
+
+// Calendar Card
+.calendar {
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: $spacing-lg;
+
+    h2 {
+      font-size: $font-size-xl;
+      font-weight: 600;
+    }
+  }
+
+  &__nav {
+    display: flex;
+    gap: $spacing-sm;
+
+    button {
+      background: none;
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      width: 32px;
+      height: 32px;
+      border-radius: $border-radius-sm;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all $transition-fast;
+
+      &:hover {
+        border-color: var(--accent-primary);
+        color: var(--accent-primary);
+      }
+    }
+  }
+
+  &__weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 2px;
+    margin-bottom: $spacing-xs;
+
+    span {
+      text-align: center;
+      font-size: $font-size-xs;
+      font-weight: 600;
+      color: var(--text-muted);
+      padding: $spacing-xs 0;
+    }
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 3px;
+  }
+
+  &__day {
+    aspect-ratio: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: $font-size-sm;
+    border-radius: $border-radius-sm;
+    cursor: pointer;
+    transition: all $transition-fast;
+    position: relative;
+    background: transparent;
+    color: var(--text-primary);
+    border: none;
+    padding: 2px;
+
+    &:hover {
+      background: var(--bg-card-hover);
+    }
+
+    &--empty {
+      cursor: default;
+      &:hover {
+        background: transparent;
+      }
+    }
+
+    &--today {
+      border: 2px solid var(--accent-primary);
+      font-weight: 600;
+    }
+
+    &--has-entries {
+      background: color-mix(in srgb, var(--accent-primary) 25%, transparent);
+      color: var(--text-primary);
+
+      &:hover {
+        background: color-mix(in srgb, var(--accent-primary) 40%, transparent);
+      }
+    }
+
+    &--high-hours {
+      background: color-mix(in srgb, var(--accent-danger) 30%, transparent);
+      &:hover {
+        background: color-mix(in srgb, var(--accent-danger) 45%, transparent);
+      }
+    }
+
+    .hours-badge {
+      font-size: 0.6rem;
+      color: var(--text-secondary);
+      line-height: 1;
+    }
+  }
+
+  &__addBtn {
+    width: 100%;
+    margin-top: $spacing-md;
+    padding: 10px;
+    background: var(--accent-primary);
+    color: var(--text-on-accent);
+    border: none;
+    border-radius: $border-radius-md;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all $transition-normal;
+
+    &:hover {
+      background: var(--accent-primary-hover);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-glow);
+    }
+  }
+}
+
+// Stats Card
+.stats {
+  &__title {
+    font-size: $font-size-lg;
+    font-weight: 600;
+    margin-bottom: $spacing-lg;
+    display: flex;
+    align-items: center;
+    gap: $spacing-sm;
+  }
+
+  &__banner {
+    background: color-mix(in srgb, var(--accent-secondary) 12%, transparent);
+    border: 1px solid color-mix(in srgb, var(--accent-secondary) 30%, transparent);
+    border-radius: $border-radius-md;
+    padding: $spacing-md;
+    margin-bottom: $spacing-lg;
+    display: flex;
+    align-items: center;
+    gap: $spacing-md;
+
+    .icon {
+      font-size: 1.5rem;
+    }
+
+    .text {
+      h3 {
+        font-size: $font-size-base;
+        color: var(--accent-secondary);
+        font-weight: 600;
+      }
+      p {
+        font-size: $font-size-xs;
+        color: var(--text-secondary);
+      }
+    }
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-sm;
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    gap: $spacing-md;
+    padding: $spacing-sm $spacing-md;
+    border-radius: $border-radius-md;
+    background: var(--bg-secondary);
+    transition: all $transition-fast;
+
+    &:hover {
+      background: var(--bg-card-hover);
+    }
+
+    .cat-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: $border-radius-full;
+      flex-shrink: 0;
+    }
+
+    .cat-name {
+      flex: 1;
+      font-size: $font-size-sm;
+    }
+
+    .cat-hours {
+      font-size: $font-size-sm;
+      font-weight: 600;
+      color: var(--accent-primary);
+    }
+
+    .cat-bar {
+      width: 60px;
+      height: 4px;
+      background: var(--bg-card);
+      border-radius: 2px;
+      overflow: hidden;
+
+      .fill {
+        height: 100%;
+        border-radius: 2px;
+        transition: width $transition-slow;
+      }
+    }
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}

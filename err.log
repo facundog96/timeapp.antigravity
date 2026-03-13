@@ -1,0 +1,122 @@
+⚠ The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+
+> Build error occurred
+Error: Turbopack build failed with 3 errors:
+./src/app/(auth)/auth.module.scss
+Error evaluating Node.js code
+Error: Undefined variable.
+   ╷
+20 │   box-shadow: $shadow-lg;
+   │               ^^^^^^^^^^
+   ╵
+  src\app\(auth)\auth.module.scss 20:15  root stylesheet
+Caused by: Error: Undefined variable.
+   ╷
+20 │   box-shadow: $shadow-lg;
+   │               ^^^^^^^^^^
+   ╵
+  src\app\(auth)\auth.module.scss 20:15  root stylesheet
+    [at Object.wrapException (C:\Users\facun2\test\node_modules\sass\sass.dart.js:2337:47)]
+    [at C:\Users\facun2\test\node_modules\sass\sass.dart.js:91300:23]
+    [at _wrapJsFunctionForAsync_closure.$protected (C:\Users\facun2\test\node_modules\sass\sass.dart.js:5005:15)]
+    [at _wrapJsFunctionForAsync_closure.call$2 (C:\Users\facun2\test\node_modules\sass\sass.dart.js:38686:12)]
+    [at Object._asyncStartSync (C:\Users\facun2\test\node_modules\sass\sass.dart.js:4969:20)]
+    [at _EvaluateVisitor2.visitVariableExpression$body$_EvaluateVisitor0 (C:\Users\facun2\test\node_modules\sass\sass.dart.js:91306:16)]
+    [at _EvaluateVisitor2.visitVariableExpression$1 (C:\Users\facun2\test\node_modules\sass\sass.dart.js:91280:19)]
+    [at VariableExpression0.accept$1$1 (C:\Users\facun2\test\node_modules\sass\sass.dart.js:129386:22)]
+    [at VariableExpression0.accept$1 (C:\Users\facun2\test\node_modules\sass\sass.dart.js:129389:19)]
+    [at C:\Users\facun2\test\node_modules\sass\sass.dart.js:89315:41]
+
+Import traces:
+  Client Component Browser:
+    ./src/app/(auth)/auth.module.scss [Client Component Browser]
+    ./src/app/(auth)/login/page.tsx [Client Component Browser]
+    ./src/app/(auth)/login/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/app/(auth)/auth.module.scss [Client Component SSR]
+    ./src/app/(auth)/login/page.tsx [Client Component SSR]
+    ./src/app/(auth)/login/page.tsx [Server Component]
+
+
+./src/app/(main)/dashboard/dashboard.module.scss
+Error evaluating Node.js code
+Error: Undefined variable.
+    ╷
+193 │       background: rgba($cal-green, 0.25);
+    │                        ^^^^^^^^^^
+    ╵
+  src\app\(main)\dashboard\dashboard.module.scss 193:24  root stylesheet
+Caused by: Error: Undefined variable.
+    ╷
+193 │       background: rgba($cal-green, 0.25);
+    │                        ^^^^^^^^^^
+    ╵
+  src\app\(main)\dashboard\dashboard.module.scss 193:24  root stylesheet
+    [at Object.wrapException (C:\Users\facun2\test\node_modules\sass\sass.dart.js:2337:47)]
+    [at C:\Users\facun2\test\node_modules\sass\sass.dart.js:91300:23]
+    [at _wrapJsFunctionForAsync_closure.$protected (C:\Users\facun2\test\node_modules\sass\sass.dart.js:5005:15)]
+    [at _wrapJsFunctionForAsync_closure.call$2 (C:\Users\facun2\test\node_modules\sass\sass.dart.js:38686:12)]
+    [at Object._asyncStartSync (C:\Users\facun2\test\node_modules\sass\sass.dart.js:4969:20)]
+    [at _EvaluateVisitor2.visitVariableExpression$body$_EvaluateVisitor0 (C:\Users\facun2\test\node_modules\sass\sass.dart.js:91306:16)]
+    [at _EvaluateVisitor2.visitVariableExpression$1 (C:\Users\facun2\test\node_modules\sass\sass.dart.js:91280:19)]
+    [at VariableExpression0.accept$1$1 (C:\Users\facun2\test\node_modules\sass\sass.dart.js:129386:22)]
+    [at VariableExpression0.accept$1 (C:\Users\facun2\test\node_modules\sass\sass.dart.js:129389:19)]
+    [at C:\Users\facun2\test\node_modules\sass\sass.dart.js:93020:31]
+
+Import traces:
+  Client Component Browser:
+    ./src/app/(main)/dashboard/dashboard.module.scss [Client Component Browser]
+    ./src/app/(main)/dashboard/page.tsx [Client Component Browser]
+    ./src/app/(main)/dashboard/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/app/(main)/dashboard/dashboard.module.scss [Client Component SSR]
+    ./src/app/(main)/dashboard/page.tsx [Client Component SSR]
+    ./src/app/(main)/dashboard/page.tsx [Server Component]
+
+
+./src/components/EntryModal/EntryModal.module.scss
+Error evaluating Node.js code
+Error: Undefined variable.
+   ╷
+26 │   box-shadow: $shadow-lg;
+   │               ^^^^^^^^^^
+   ╵
+  src\components\EntryModal\EntryModal.module.scss 26:15  root stylesheet
+Caused by: Error: Undefined variable.
+   ╷
+26 │   box-shadow: $shadow-lg;
+   │               ^^^^^^^^^^
+   ╵
+  src\components\EntryModal\EntryModal.module.scss 26:15  root stylesheet
+    [at Object.wrapException (C:\Users\facun2\test\node_modules\sass\sass.dart.js:2337:47)]
+    [at C:\Users\facun2\test\node_modules\sass\sass.dart.js:91300:23]
+    [at _wrapJsFunctionForAsync_closure.$protected (C:\Users\facun2\test\node_modules\sass\sass.dart.js:5005:15)]
+    [at _wrapJsFunctionForAsync_closure.call$2 (C:\Users\facun2\test\node_modules\sass\sass.dart.js:38686:12)]
+    [at Object._asyncStartSync (C:\Users\facun2\test\node_modules\sass\sass.dart.js:4969:20)]
+    [at _EvaluateVisitor2.visitVariableExpression$body$_EvaluateVisitor0 (C:\Users\facun2\test\node_modules\sass\sass.dart.js:91306:16)]
+    [at _EvaluateVisitor2.visitVariableExpression$1 (C:\Users\facun2\test\node_modules\sass\sass.dart.js:91280:19)]
+    [at VariableExpression0.accept$1$1 (C:\Users\facun2\test\node_modules\sass\sass.dart.js:129386:22)]
+    [at VariableExpression0.accept$1 (C:\Users\facun2\test\node_modules\sass\sass.dart.js:129389:19)]
+    [at C:\Users\facun2\test\node_modules\sass\sass.dart.js:89315:41]
+
+Import traces:
+  Client Component Browser:
+    ./src/components/EntryModal/EntryModal.module.scss [Client Component Browser]
+    ./src/components/EntryModal/EntryModal.tsx [Client Component Browser]
+    ./src/app/(main)/calendario/page.tsx [Client Component Browser]
+    ./src/app/(main)/calendario/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/components/EntryModal/EntryModal.module.scss [Client Component SSR]
+    ./src/components/EntryModal/EntryModal.tsx [Client Component SSR]
+    ./src/app/(main)/calendario/page.tsx [Client Component SSR]
+    ./src/app/(main)/calendario/page.tsx [Server Component]
+
+
+    at ignore-listed frames
+\n▲ Next.js 16.1.6 (Turbopack)
+- Environments: .env.local
+
+  Creating an optimized production build ...

@@ -1,0 +1,192 @@
+@use '../../../styles/variables' as *;
+
+.calendario {
+  animation: fadeIn 0.5s ease;
+
+  &__header {
+    margin-bottom: $spacing-xl;
+
+    h1 {
+      font-size: $font-size-3xl;
+      font-weight: 700;
+    }
+
+    p {
+      color: var(--text-secondary);
+      font-size: $font-size-sm;
+    }
+  }
+
+  &__controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: $spacing-lg;
+  }
+
+  &__monthNav {
+    display: flex;
+    align-items: center;
+    gap: $spacing-md;
+
+    h2 {
+      font-size: $font-size-xl;
+      font-weight: 600;
+      min-width: 200px;
+      text-align: center;
+    }
+
+    button {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      width: 36px;
+      height: 36px;
+      border-radius: $border-radius-sm;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all $transition-fast;
+
+      &:hover {
+        border-color: var(--accent-primary);
+        color: var(--accent-primary);
+        background: color-mix(in srgb, var(--accent-primary) 10%, transparent);
+      }
+    }
+  }
+
+  &__addBtn {
+    display: flex;
+    align-items: center;
+    gap: $spacing-sm;
+    padding: $spacing-sm $spacing-lg;
+    background: var(--accent-primary);
+    color: var(--text-on-accent);
+    border: none;
+    border-radius: $border-radius-md;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all $transition-normal;
+
+    &:hover {
+      background: var(--accent-primary-hover);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-glow);
+    }
+  }
+
+  &__weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+    margin-bottom: $spacing-xs;
+
+    span {
+      text-align: center;
+      font-size: $font-size-sm;
+      font-weight: 600;
+      color: var(--text-muted);
+      padding: $spacing-sm 0;
+    }
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+  }
+
+  &__day {
+    min-height: 100px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: $border-radius-md;
+    padding: $spacing-sm;
+    cursor: pointer;
+    transition: all $transition-fast;
+    display: flex;
+    flex-direction: column;
+
+    &:hover {
+      border-color: color-mix(in srgb, var(--accent-primary) 50%, transparent);
+      background: var(--bg-card-hover);
+    }
+
+    &--empty {
+      background: transparent;
+      border-color: transparent;
+      cursor: default;
+
+      &:hover {
+        background: transparent;
+        border-color: transparent;
+      }
+    }
+
+    &--today {
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 12px color-mix(in srgb, var(--accent-primary) 15%, transparent);
+    }
+
+    .dayNumber {
+      font-size: $font-size-sm;
+      font-weight: 600;
+      margin-bottom: $spacing-xs;
+      color: var(--text-primary);
+    }
+
+    .entries {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .entry {
+      font-size: 0.65rem;
+      padding: 2px 6px;
+      border-radius: 3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      cursor: pointer;
+      transition: all $transition-fast;
+      border: none;
+      text-align: left;
+      width: 100%;
+
+      &:hover {
+        opacity: 0.8;
+        transform: scale(1.02);
+      }
+    }
+
+    .totalHours {
+      margin-top: auto;
+      font-size: $font-size-xs;
+      color: var(--text-muted);
+      padding-top: $spacing-xs;
+      border-top: 1px solid var(--border-color);
+    }
+
+    @media (max-width: $breakpoint-md) {
+      min-height: 60px;
+
+      .entry {
+        display: none;
+      }
+
+      .totalHours {
+        font-size: 0.6rem;
+      }
+    }
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}

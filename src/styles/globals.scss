@@ -1,0 +1,215 @@
+@use 'variables' as *;
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Nunito+Sans:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap');
+
+:root {
+  --bg-primary: #1a1a2e;
+  --bg-secondary: #22223b;
+  --bg-card: #2a2a45;
+  --bg-input: #202036;
+  --text-primary: #e2e2ec;
+  --text-muted: #8e8ea6;
+  --text-on-accent: #ffffff;
+  --accent-primary: #ff8906;
+  --accent-primary-hover: #ff9922;
+  --accent-danger: #e53170;
+  --border-color: #3b3b5c;
+  --shadow-glow: 0 0 10px rgba(255, 137, 6, 0.4);
+}
+
+[data-theme="light"] {
+  --bg-primary: #f5f5fb;
+  --bg-secondary: #ffffff;
+  --bg-card: #ffffff;
+  --bg-input: #efeff6;
+  --text-primary: #2b2b36;
+  --text-muted: #6e6e80;
+  --text-on-accent: #ffffff;
+  --accent-primary: #ff8906;
+  --accent-primary-hover: #ff9922;
+  --accent-danger: #e53170;
+  --border-color: #e2e2ec;
+  --shadow-glow: 0 0 10px rgba(255, 137, 6, 0.2);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+body {
+  font-family: $font-family-body;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  color: var(--accent-primary);
+  text-decoration: none;
+  transition: color $transition-fast;
+
+  &:hover {
+    color: var(--accent-primary-hover);
+  }
+}
+
+button {
+  cursor: pointer;
+  font-family: $font-family-body;
+  border: none;
+  outline: none;
+  transition: all $transition-normal;
+}
+
+input, select, textarea {
+  font-family: $font-family-body;
+  background-color: var(--bg-input);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  border-radius: $border-radius-md;
+  padding: $spacing-sm $spacing-md;
+  font-size: $font-size-base;
+  transition: border-color $transition-fast, background-color $transition-fast, color $transition-fast;
+  width: 100%;
+
+  &:focus {
+    outline: none;
+    border-color: var(--accent-primary);
+    box-shadow: var(--shadow-glow);
+  }
+
+  &::placeholder {
+    color: var(--text-muted);
+  }
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: $font-family-heading;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--accent-primary);
+  border-radius: 3px;
+}
+
+// Utility
+.page-content {
+  margin-left: $sidebar-width;
+  padding: $spacing-xl $spacing-2xl;
+  min-height: 100vh;
+  transition: margin-left $transition-normal;
+
+  @media (max-width: $breakpoint-md) {
+    margin-left: 0;
+    padding: $spacing-lg $spacing-md;
+  }
+}
+
+.card {
+  background-color: var(--bg-card);
+  border-radius: $border-radius-lg;
+  border: 1px solid var(--border-color);
+  padding: $spacing-lg;
+  transition: all $transition-normal;
+
+  &:hover {
+    border-color: var(--accent-primary);
+  }
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-sm;
+  padding: $spacing-sm $spacing-lg;
+  border-radius: $border-radius-md;
+  font-size: $font-size-sm;
+  font-weight: 500;
+  transition: all $transition-normal;
+
+  &-primary {
+    background: var(--accent-primary);
+    color: var(--text-on-accent);
+
+    &:hover {
+      background: var(--accent-primary-hover);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-glow);
+    }
+  }
+
+  &-secondary {
+    background: transparent;
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+
+    &:hover {
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+    }
+  }
+
+  &-danger {
+    background: var(--accent-danger);
+    color: var(--text-on-accent);
+
+    &:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+  }
+
+  &-block {
+    width: 100%;
+  }
+}
+
+// Animations
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease forwards;
+}
+
+.animate-slide-in {
+  animation: slideIn 0.3s ease forwards;
+}

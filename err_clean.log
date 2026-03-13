@@ -1,0 +1,17 @@
+⚠ The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+Error occurred prerendering page "/calendario". Read more: https://nextjs.org/docs/messages/prerender-error
+Error: useTheme must be used within a ThemeProvider
+    at f (C:\Users\facun2\test\.next\server\chunks\ssr\[root-of-the-server]__1bff59fa._.js:1:2306)
+    at i (C:\Users\facun2\test\.next\server\chunks\ssr\[root-of-the-server]__937fb66b._.js:1:1947) {
+  digest: '1240508231'
+}
+Export encountered an error on /(main)/calendario/page: /calendario, exiting the build.
+⨯ Next.js build worker exited with code: 1 and signal: null
+\n▲ Next.js 16.1.6 (Turbopack)
+- Environments: .env.local
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 5.4s
+  Running TypeScript ...
+  Collecting page data using 5 workers ...
+  Generating static pages using 5 workers (0/14) ...
